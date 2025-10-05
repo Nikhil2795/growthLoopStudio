@@ -1,0 +1,338 @@
+<!-- Chosen Palette: Growth Loop Primary Palette -->
+<!-- Application Structure Plan: The SPA is structured as an interactive brand portal with a sticky top navigation, allowing users to jump to specific sections. The thematic sections are: 1. Brand Core (mission/personality), 2. Visual Identity (interactive logo, color, and typography explorers), 3. Voice & Tone (with an interactive slider), 4. Applications (a clickable gallery of mockups), and 5. Resources. This non-linear, task-oriented structure was chosen over a simple scroll because it allows users (designers, developers) to quickly access the specific information they need (e.g., a HEX code) without navigating through irrelevant content, making the guideline a functional tool rather than just a document. -->
+<!-- Visualization & Content Choices: 
+- Report Info: Brand Essence/Personality -> Goal: Inform -> Viz: Styled HTML tags/badges -> Interaction: None -> Justification: Organizes keywords cleanly and visually. -> Method: HTML/Tailwind.
+- Report Info: Color Palette Ratio (70/20/7/3) -> Goal: Compare/Inform -> Viz: Donut Chart -> Interaction: Hover to see details -> Justification: Provides an immediate visual understanding of the intended color balance in designs. -> Library: Chart.js/Canvas.
+- Report Info: Color Palette Swatches -> Goal: Inform/Organize -> Viz: Interactive Swatch Grid -> Interaction: Click-to-copy HEX codes -> Justification: Adds direct utility for developers and designers, turning the guideline into a practical tool. -> Method: HTML/Tailwind + JS.
+- Report Info: Typography Hierarchy -> Goal: Inform/Organize -> Viz: Live Type Showcase -> Interaction: Users can see all font styles rendered directly -> Justification: A live demonstration is more effective than static images for understanding type scale and feel. -> Method: HTML/Tailwind + JS.
+- Report Info: Application Mockups -> Goal: Organize -> Viz: Modal Gallery -> Interaction: Click to enlarge -> Justification: Allows users to inspect design examples in high detail without cluttering the main layout. -> Method: HTML/Tailwind + JS.
+-->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Growth Loop Studio - Interactive Brand Guidelines</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="icon" type="image/x-icon" href="Logo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Sora:wght@700&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #F9FAF8;
+            color: #1C1C1C;
+            font-family: 'Inter', sans-serif;
+        }
+        .font-heading { font-family: 'Sora', sans-serif; }
+        .font-accent { font-family: 'Playfair Display', serif; font-style: italic; }
+        .brand-gradient-text {
+            background: linear-gradient(38deg, #00A98F, #102542);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .brand-gradient-bg { background: linear-gradient(38deg, #00A98F, #102542); }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 350px;
+        }
+        @media (min-width: 768px) { .chart-container { height: 350px; } }
+        .nav-link.active { color: #00A98F; font-weight: 700; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header id="header" class="bg-white/80 backdrop-blur-lg sticky top-0 z-50 shadow-sm">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <a href="#" class="flex items-center gap-2">
+                <!-- <div class="w-8 h-8 brand-gradient-bg rounded-full flex items-center justify-center text-white font-bold text-xl font-heading">G</div> -->
+		<img src='Logo.png' alt='logo' height="25px" width="25px">
+                <span class="font-heading font-bold text-lg text-[#102542] hidden sm:block">Growth Loop Studio</span>
+            </a>
+            <div class="hidden md:flex items-center gap-6 text-sm font-medium text-gray-600">
+                <a href="#core" class="nav-link hover:text-[#00A98F] transition-colors">Brand Core</a>
+                <a href="#visuals" class="nav-link hover:text-[#00A98F] transition-colors">Visual Identity</a>
+                <a href="#voice" class="nav-link hover:text-[#00A98F] transition-colors">Voice & Tone</a>
+                <a href="#applications" class="nav-link hover:text-[#00A98F] transition-colors">Applications</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+
+        <section id="hero" class="text-center py-16 md:py-24">
+            <h1 class="font-heading text-4xl md:text-6xl font-bold tracking-tighter brand-gradient-text">Interactive Brand Guidelines</h1>
+            <p class="font-accent text-xl md:text-2xl mt-4 text-[#102542]">Systems that Compound Your Growth.</p>
+            <p class="max-w-2xl mx-auto mt-6 text-gray-600">This portal provides an interactive guide to the Growth Loop Studio brand. Explore our core principles, visual systems, and communication standards to build cohesive and impactful experiences.</p>
+        </section>
+
+        <section id="core" class="py-16 md:py-20 border-t">
+            <div class="text-center max-w-3xl mx-auto">
+                <h2 class="font-heading text-3xl md:text-4xl font-bold mb-4 text-[#102542]">Brand Core</h2>
+                <p class="text-lg text-gray-700 mb-12">This is the foundation of our identity. It defines who we are, what we believe in, and how we present ourselves to the world. These principles guide our decisions and ensure consistency in everything we create.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white rounded-2xl shadow-lg p-8 hover:shadow-xl transition-shadow">
+                    <h3 class="font-heading text-xl font-bold text-[#102542] mb-4">Essence</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-teal-50 text-[#00A98F] font-medium px-3 py-1 rounded-full text-sm">Growth</span>
+                        <span class="bg-teal-50 text-[#00A98F] font-medium px-3 py-1 rounded-full text-sm">Focus</span>
+                        <span class="bg-teal-50 text-[#00A98F] font-medium px-3 py-1 rounded-full text-sm">Momentum</span>
+                        <span class="bg-teal-50 text-[#00A98F] font-medium px-3 py-1 rounded-full text-sm">Simplicity</span>
+                        <span class="bg-teal-50 text-[#00A98F] font-medium px-3 py-1 rounded-full text-sm">Clarity</span>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl shadow-lg p-8 hover:shadow-xl transition-shadow">
+                    <h3 class="font-heading text-xl font-bold text-[#102542] mb-4">Personality</h3>
+                    <div class="flex flex-wrap gap-2">
+                         <span class="bg-blue-50 text-[#102542] font-medium px-3 py-1 rounded-full text-sm">Intelligent</span>
+                         <span class="bg-blue-50 text-[#102542] font-medium px-3 py-1 rounded-full text-sm">Calmly Confident</span>
+                         <span class="bg-blue-50 text-[#102542] font-medium px-3 py-1 rounded-full text-sm">Systematic</span>
+                         <span class="bg-blue-50 text-[#102542] font-medium px-3 py-1 rounded-full text-sm">Optimistic</span>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl shadow-lg p-8 hover:shadow-xl transition-shadow md:col-span-2 lg:col-span-1">
+                    <h3 class="font-heading text-xl font-bold text-[#102542] mb-4">Mission</h3>
+                    <p class="text-gray-600">To empower creators and entrepreneurs by turning productivity, financial literacy, and automation into tangible, compounding progress.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="visuals" class="py-16 md:py-20 border-t">
+            <div class="text-center max-w-3xl mx-auto">
+                <h2 class="font-heading text-3xl md:text-4xl font-bold mb-4 text-[#102542]">Visual Identity</h2>
+                <p class="text-lg text-gray-700 mb-12">Our visual system is designed to be clean, modern, and purposeful. This section provides interactive tools to explore our colors, typography, and iconography.</p>
+            </div>
+            
+            <div class="bg-white rounded-2xl shadow-lg p-8 md:p-12 mb-8 hover:shadow-xl transition-shadow">
+                <h3 class="font-heading text-2xl font-bold text-center text-[#102542] mb-2">Color Palette</h3>
+                <p class="text-center text-gray-600 mb-8">Click on any swatch to copy the HEX code to your clipboard.</p>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 items-center">
+                    <div class="w-full">
+                        <div class="space-y-4" id="color-swatches">
+                            <div class="color-swatch cursor-pointer" data-color="#00A98F">
+                                <div class="w-full p-4 rounded-lg flex justify-between items-center text-white" style="background-color: #00A98F;"><span>Primary Teal</span><span>#00A98F</span></div>
+                            </div>
+                            <div class="color-swatch cursor-pointer" data-color="#102542">
+                                <div class="w-full p-4 rounded-lg flex justify-between items-center text-white" style="background-color: #102542;"><span>Primary Navy</span><span>#102542</span></div>
+                            </div>
+                            <div class="color-swatch cursor-pointer" data-color="#1C1C1C">
+                                <div class="w-full p-4 rounded-lg flex justify-between items-center text-white" style="background-color: #1C1C1C;"><span>Neutral Charcoal</span><span>#1C1C1C</span></div>
+                            </div>
+                            <div class="color-swatch cursor-pointer" data-color="#D8D8D8">
+                                <div class="w-full p-4 rounded-lg flex justify-between items-center text-black border border-gray-200" style="background-color: #D8D8D8;"><span>Neutral Mist Gray</span><span>#D8D8D8</span></div>
+                            </div>
+                            <div class="color-swatch cursor-pointer" data-color="#00C2FF">
+                                <div class="w-full p-4 rounded-lg flex justify-between items-center text-white" style="background-color: #00C2FF;"><span>Accent Electric Blue</span><span>#00C2FF</span></div>
+                            </div>
+                        </div>
+                        <div id="copy-feedback" class="text-center mt-4 text-[#00A98F] font-bold opacity-0 transition-opacity">Copied to clipboard!</div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="colorRatioChart"></canvas>
+                        <p class="text-center text-sm text-gray-500 mt-2">Recommended color balance for designs.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-lg p-8 md:p-12 hover:shadow-xl transition-shadow">
+                 <h3 class="font-heading text-2xl font-bold text-center text-[#102542] mb-8">Typography Hierarchy</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                    <div class="space-y-8">
+                        <div>
+                            <p class="text-sm text-gray-500 mb-1">H1 Heading (Sora Bold, 48px)</p>
+                            <p class="font-heading text-4xl font-bold text-clip overflow-hidden">Build Momentum That Lasts.</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500 mb-1">H2 Heading (Sora Bold, 32px)</p>
+                            <p class="font-heading text-3xl font-bold">Simple Systems for Growth</p>
+                        </div>
+                         <div>
+                            <p class="text-sm text-gray-500 mb-1">H3 Heading (Inter Medium, 24px)</p>
+                            <p class="text-2xl font-medium text-[#102542]">Key Takeaways</p>
+                        </div>
+                    </div>
+                    <div class="space-y-8">
+                        <div>
+                            <p class="text-sm text-gray-500 mb-1">Body / Large (Inter Regular, 18px)</p>
+                            <p class="text-lg text-gray-700">Growth Loop Studio helps creators design systems for growth—turning productivity, financial literacy, and automation into real progress.</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500 mb-1">Quote Accent (Playfair Display Italic, 28px)</p>
+                            <p class="font-accent text-2xl text-gray-600">"Systems that compound your growth."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="voice" class="py-16 md:py-20 border-t">
+            <div class="text-center max-w-3xl mx-auto">
+                <h2 class="font-heading text-3xl md:text-4xl font-bold mb-4 text-[#102542]">Voice & Tone</h2>
+                <p class="text-lg text-gray-700 mb-12">Our voice is our personality in words: conversational yet insightful, professional yet approachable. The tone may shift depending on the context, but the core voice remains consistent.</p>
+            </div>
+            <div class="bg-white rounded-2xl shadow-lg p-8 md:p-12 hover:shadow-xl transition-shadow">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
+                    <div class="lg:col-span-2 space-y-6">
+                        <div>
+                            <h4 class="font-heading font-bold text-lg mb-2">Example Headline</h4>
+                            <p class="font-heading text-3xl font-bold">Build Momentum That Lasts.</p>
+                        </div>
+                        <div>
+                            <h4 class="font-heading font-bold text-lg mb-2">Example LinkedIn Post</h4>
+                            <p class="text-gray-700">Feeling overwhelmed by endless to-do lists? The problem isn't your work ethic; it's the lack of a system. By focusing on just 3 high-leverage tasks daily and automating one repetitive job weekly, you can reclaim hours and build unstoppable momentum. It's about working smarter, not harder.</p>
+                        </div>
+                    </div>
+                    <div class="text-center p-6 bg-gray-50 rounded-lg">
+                        <h4 class="font-heading font-bold text-lg mb-4">Tone Spectrum</h4>
+                        <input id="tone-slider" type="range" min="0" max="100" value="75" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer brand-gradient-bg">
+                        <div class="flex justify-between text-xs text-gray-500 mt-2 px-1">
+                            <span>Formal</span>
+                            <span>Friendly</span>
+                            <span>Inspirational</span>
+                        </div>
+                        <p id="tone-description" class="mt-4 font-medium text-[#102542] h-10">Helpful & Encouraging</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="applications" class="py-16 md:py-20 border-t">
+             <div class="text-center max-w-3xl mx-auto">
+                <h2 class="font-heading text-3xl md:text-4xl font-bold mb-4 text-[#102542]">Applications</h2>
+                <p class="text-lg text-gray-700 mb-12">See how our brand identity comes to life across various platforms. These examples demonstrate the practical application of our visual and communication guidelines to create a cohesive brand experience.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                 <div class="bg-white rounded-xl shadow-lg p-6 flex flex-col justify-center items-center text-center hover:shadow-xl transition-shadow">
+                    <h4 class="font-heading font-bold text-lg mb-4">Social Media Post</h4>
+                    <div class="w-full max-w-[250px] aspect-square rounded-lg p-4 flex flex-col justify-between" style="background-color: #102542;">
+                        <p class="font-heading font-bold text-white text-xl">3 Simple Systems for Financial Clarity</p>
+                        <span class="font-bold text-teal-400 self-start">@growthloopstudio</span>
+                    </div>
+                </div>
+                 <div class="bg-white rounded-xl shadow-lg p-6 flex flex-col justify-center items-center text-center hover:shadow-xl transition-shadow">
+                    <h4 class="font-heading font-bold text-lg mb-4">Product Thumbnail</h4>
+                    <div class="w-full max-w-[250px] aspect-video rounded-lg p-4 flex flex-col justify-center items-center brand-gradient-bg">
+                        <h4 class="font-heading font-bold text-white text-xl">The Productivity OS</h4>
+                        <p class="text-teal-200 text-sm mt-1">A Notion Template</p>
+                    </div>
+                </div>
+                 <div class="bg-white rounded-xl shadow-lg p-6 flex flex-col justify-center items-center text-center hover:shadow-xl transition-shadow md:col-span-2 lg:col-span-1">
+                    <h4 class="font-heading font-bold text-lg mb-4">Email Signature</h4>
+                    <div class="border border-gray-200 rounded-lg p-4 w-full max-w-[250px] text-left">
+                        <p class="font-heading font-bold text-[#102542]">Alex Chen</p>
+                        <p class="text-sm text-gray-600">Founder, Growth Loop Studio</p>
+                        <p class="text-sm text-[#00A98F] mt-2">growthloop.studio</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-white border-t border-gray-200">
+        <div class="container mx-auto px-8 py-6 text-center text-gray-500 text-sm">
+            &copy; 2025 Growth Loop Studio. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href').substring(1) === entry.target.id) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }, { rootMargin: "-50% 0px -50% 0px" });
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+
+            const colorSwatches = document.querySelectorAll('.color-swatch');
+            const copyFeedback = document.getElementById('copy-feedback');
+            let feedbackTimeout;
+            
+            colorSwatches.forEach(swatch => {
+                swatch.addEventListener('click', function() {
+                    const color = this.dataset.color;
+                    navigator.clipboard.writeText(color).then(() => {
+                        copyFeedback.style.opacity = '1';
+                        clearTimeout(feedbackTimeout);
+                        feedbackTimeout = setTimeout(() => {
+                           copyFeedback.style.opacity = '0';
+                        }, 2000);
+                    });
+                });
+            });
+
+            const toneSlider = document.getElementById('tone-slider');
+            const toneDescription = document.getElementById('tone-description');
+            toneSlider.addEventListener('input', function() {
+                const value = parseInt(this.value);
+                if (value < 33) {
+                    toneDescription.textContent = 'Clear & Professional';
+                } else if (value < 66) {
+                    toneDescription.textContent = 'Friendly & Approachable';
+                } else {
+                    toneDescription.textContent = 'Helpful & Inspirational';
+                }
+            });
+
+            const ctx = document.getElementById('colorRatioChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Background (70%)', 'Text (20%)', 'Accents (7%)', 'CTA (3%)'],
+                    datasets: [{
+                        data: [70, 20, 7, 3],
+                        backgroundColor: ['#F9FAF8', '#1C1C1C', '#00A98F', '#00C2FF'],
+                        borderColor: ['#D8D8D8', '#1C1C1C', '#00A98F', '#00C2FF'],
+                        borderWidth: 2,
+                        hoverOffset: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '70%',
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                title: function(tooltipItems) {
+                                    const item = tooltipItems[0];
+                                    let label = item.chart.data.labels[item.dataIndex];
+                                    if (Array.isArray(label)) {
+                                      return label.join(' ');
+                                    } else {
+                                      return label;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
